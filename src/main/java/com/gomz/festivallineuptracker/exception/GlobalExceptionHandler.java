@@ -65,6 +65,8 @@ public class GlobalExceptionHandler {
         return error;
     }
 
+
+
     @ExceptionHandler(InvalidRequestException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Map<String, String> handleInvalidRequestException(InvalidRequestException ex) {
