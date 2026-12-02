@@ -13,7 +13,15 @@ public final class FestivalFitCalculator {
 
 
     public static int resolveRoot(int genreId, Map<Integer, Integer> childToParent) {
-        return childToParent.getOrDefault(genreId, genreId);
+        Set<Integer> visited = new HashSet<>();
+        int current = genreId;
+        while (childToParent.containsKey(current)) {
+            if (!visited.add(current)) {
+                throw new IllegalArgumentException("Genre taxonomy contains a cycle");
+            }
+            current = childToParent.get(current);
+        }
+        return current;
     }
 
 
